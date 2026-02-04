@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Orbitron', sans-serif;
+  --font-sans: 'Rajdhani', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Cyberpunk Palette - Dark Theme Base */
+  --background: 240 10% 4%;       /* Very dark navy/black */
+  --foreground: 180 100% 50%;     /* Cyan text */
+  
+  --card: 240 10% 6%;
+  --card-foreground: 180 20% 90%;
+  
+  --popover: 240 10% 8%;
+  --popover-foreground: 180 100% 50%;
+  
+  --primary: 320 100% 55%;        /* Neon Pink */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 260 100% 60%;      /* Neon Purple */
+  --secondary-foreground: 0 0% 100%;
+  
+  --muted: 240 20% 15%;
+  --muted-foreground: 240 20% 60%;
+  
+  --accent: 180 100% 50%;         /* Cyan Accent */
+  --accent-foreground: 240 10% 4%;
+  
+  --destructive: 0 100% 60%;      /* Neon Red */
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 240 20% 20%;
+  --input: 240 20% 15%;
+  --ring: 320 100% 55%;
+
+  --radius: 0.25rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: var(--font-sans);
+    background-image: 
+      linear-gradient(rgba(13, 13, 16, 0.95), rgba(13, 13, 16, 0.95)),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+  }
+}
+
+@layer components {
+  /* Custom Scrollbar for Webkit */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full hover:bg-muted-foreground/50 transition-colors;
+  }
+
+  /* Cyberpunk Borders */
+  .cyber-border {
+    @apply relative border border-primary/30 bg-card/50 backdrop-blur-sm;
+    box-shadow: 0 0 15px -5px rgba(255, 0, 255, 0.1);
+  }
+  
+  .cyber-border::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; width: 10px; height: 10px;
+    border-top: 2px solid theme('colors.primary.DEFAULT');
+    border-left: 2px solid theme('colors.primary.DEFAULT');
+  }
+  
+  .cyber-border::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px; width: 10px; height: 10px;
+    border-bottom: 2px solid theme('colors.primary.DEFAULT');
+    border-right: 2px solid theme('colors.primary.DEFAULT');
+  }
+
+  /* Glitch Text Effect Utility */
+  .glitch-text:hover {
+    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0) }
+    20% { transform: translate(-2px, 2px) }
+    40% { transform: translate(-2px, -2px) }
+    60% { transform: translate(2px, 2px) }
+    80% { transform: translate(2px, -2px) }
+    100% { transform: translate(0) }
+  }
+}
